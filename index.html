@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THERMOCORE X | Multivariable Calculus</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg:#08090d;
+    --panel:#111319;
+    --orange:#ff7200;
+    --gold:#ffbb45;
+    --red:#ff3434;
+    --white:#f5f5f5;
+    --muted:#a2a6b3;
+    --border:#343038;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Rajdhani',Arial,sans-serif;
+    min-height:100vh;
+    background-image:
+    radial-gradient(ellipse at 10% 0%,#51200055,transparent 42%),
+    radial-gradient(ellipse at 100% 80%,#42100044,transparent 45%);
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(#ffffff05 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff05 1px,transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;
+    z-index:-1;
+}
+
+header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:22px 5%;
+    border-bottom:1px solid #ff720044;
+    background:#090a0eee;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo {
+    width:55px;
+    height:55px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#ffb000,#e43b00);
+    clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+    font-size:30px;
+    color:#100700;
+}
+
+.brand h2 {
+    font-family:'Orbitron',Arial,sans-serif;
+    font-size:clamp(19px,3vw,29px);
+    letter-spacing:2px;
+    color:var(--gold);
+}
+
+.brand p {
+    color:var(--muted);
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.status {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    border:1px solid #ff720066;
+    border-radius:30px;
+    padding:9px 16px;
+    color:var(--gold);
+    font-weight:700;
+    font-size:13px;
+}
+
+.dot {
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#ff8500;
+    box-shadow:0 0 12px #ff8500;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% {opacity:.4}
+}
+
+main {
+    max-width:1550px;
+    margin:auto;
+    padding:28px 4%;
+}
+
+.hero {
+    position:relative;
+    overflow:hidden;
+    padding:35px;
+    border:1px solid #ff720055;
+    border-radius:18px;
+    background:
+    radial-gradient(circle at 90% 50%,#ff510033,transparent 40%),
+    linear-gradient(120deg,#21140e,#101116 65%);
+    margin-bottom:24px;
+}
+
+.eyebrow {
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:3px;
+    color:var(--gold);
+    text-transform:uppercase;
+}
+
+.hero h1 {
+    font-family:'Orbitron',Arial,sans-serif;
+    font-size:clamp(34px,6vw,76px);
+    line-height:1.1;
+    letter-spacing:2px;
+    margin:14px 0;
+    background:linear-gradient(90deg,#fff,#ffb64a,#ff5800);
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p {
+    color:#c4c4ce;
+    font-size:19px;
+    max-width:750px;
+    line-height:1.5;
+}
+
+.tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:20px;
+}
+
+.tag {
+    border:1px solid #ff720055;
+    background:#ff720011;
+    color:#ffc379;
+    padding:7px 12px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.metrics {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:24px;
+}
+
+.metric {
+    border:1px solid var(--border);
+    border-top:2px solid var(--orange);
+    border-radius:12px;
+    padding:19px;
+    background:linear-gradient(145deg,#1b1819,#101116);
+}
+
+.metric small {
+    display:block;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.metric strong {
+    display:block;
+    font-family:'Orbitron',Arial,sans-serif;
+    font-size:clamp(19px,2.6vw,32px);
+    color:var(--gold);
+    margin:10px 0 4px;
+}
+
+.metric span {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.workspace {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 320px;
+    gap:20px;
+    align-items:start;
+}
+
+.panel {
+    border:1px solid var(--border);
+    background:linear-gradient(145deg,#17181f,#0e1015);
+    border-radius:16px;
+    padding:20px;
+    min-width:0;
+}
+
+.panel-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:16px;
+}
+
+.panel h2 {
+    font-family:'Orbitron',Arial,sans-serif;
+    font-size:17px;
+    color:var(--gold);
+    letter-spacing:1px;
+}
+
+.panel-sub {
+    font-size:14px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.canvas-wrap {
+    border:1px solid #69412a;
+    border-radius:10px;
+    overflow:hidden;
+    background:#07080c;
+    position:relative;
+}
+
+canvas {
+    width:100%;
+    display:block;
+    touch-action:manipulation;
+}
+
+.legend {
+    margin:15px 0 5px;
+}
+
+.legend-bar {
+    height:12px;
+    border-radius:20px;
+    background:linear-gradient(90deg,
+    #070c35,#123a9e,#00b4e8,#f3e63a,#ff7800,#d60000,#fff4dc);
+}
+
+.legend-labels {
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:5px;
+}
+
+.control {
+    margin:17px 0;
+}
+
+.control label {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    color:#ddd;
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:7px;
+}
+
+output {
+    color:var(--gold);
+    font-weight:700;
+}
+
+input[type=range] {
+    width:100%;
+    accent-color:var(--orange);
+    cursor:pointer;
+}
+
+select,button {
+    font:inherit;
+    color:var(--white);
+    border:1px solid #504034;
+    border-radius:8px;
+    padding:10px 13px;
+}
+
+select {
+    width:100%;
+    background:#18191f;
+}
+
+button {
+    cursor:pointer;
+    font-weight:700;
+    background:#202127;
+    transition:.2s;
+}
+
+button:hover {
+    border-color:var(--orange);
+    background:#352317;
+}
+
+.primary {
+    background:linear-gradient(120deg,#ff8a00,#d94300);
+    border:0;
+    color:white;
+}
+
+.buttons {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.buttons button {
+    flex:1;
+}
+
+.check {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#ddd;
+    font-size:15px;
+    margin:12px 0;
+}
+
+input[type=checkbox] {
+    accent-color:var(--orange);
+    width:17px;
+    height:17px;
+}
+
+.section {
+    margin-top:22px;
+}
+
+.two-col {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.formula {
+    padding:14px;
+    border-left:3px solid var(--orange);
+    background:#ff72000c;
+    margin:12px 0;
+    font-family:Consolas,monospace;
+    color:#ffca82;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+}
+
+.readout {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:11px 0;
+    border-bottom:1px solid #ffffff12;
+    font-size:16px;
+}
+
+.readout span {
+    color:var(--muted);
+}
+
+.readout b {
+    color:var(--gold);
+    text-align:right;
+}
+
+.note {
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.55;
+    margin-top:10px;
+}
+
+.badge {
+    color:var(--gold);
+    background:#ff720018;
+    border:1px solid #ff720055;
+    padding:5px 10px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:700;
+}
+
+footer {
+    margin-top:30px;
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:25px 10px;
+    color:var(--muted);
+    line-height:1.7;
+}
+
+footer strong {
+    color:var(--gold);
+}
+
+@media(max-width:1000px) {
+    .workspace {grid-template-columns:1fr}
+    .metrics {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px) {
+    main {padding:15px}
+    .hero {padding:22px}
+    .two-col {grid-template-columns:1fr}
+    .panel {padding:14px}
+    .metric {padding:13px}
+    header {padding:15px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">♨</div>
+        <div>
+            <h2>THERMOCORE X</h2>
+            <p>OCTANE DEMONS · MATH ENGINE</p>
+        </div>
+    </div>
+    <div class="status">
+        <span class="dot"></span>
+        SIMULATION READY
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="eyebrow">U23MA102 · Unit 03</div>
+    <h1>THERMOCORE X</h1>
+    <p>
+        Multivariable thermal intelligence. Explore temperature
+        distributions, partial derivatives, gradient fields and
+        directional rates of change through an interactive
+        mathematical simulation.
+    </p>
+
+    <div class="tags">
+        <span class="tag">Multivariable Calculus</span>
+        <span class="tag">Thermal Mapping</span>
+        <span class="tag">Gradient Engine</span>
+        <span class="tag">Interactive Lab</span>
+    </div>
+</section>
+
+<div class="metrics">
+    <div class="metric">
+        <small>Peak temperature</small>
+        <strong id="peak">—</strong>
+        <span>Maximum in field</span>
+    </div>
+
+    <div class="metric">
+        <small>Selected temperature</small>
+        <strong id="local">—</strong>
+        <span>At probe position</span>
+    </div>
+
+    <div class="metric">
+        <small>Gradient magnitude</small>
+        <strong id="gradMag">—</strong>
+        <span>°C per metre</span>
+    </div>
+
+    <div class="metric">
+        <small>Directional rate</small>
+        <strong id="directionRate">—</strong>
+        <span>°C per metre</span>
+    </div>
+</div>
+
+<div class="workspace">
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>THERMAL FIELD</h2>
+                <p class="panel-sub">
+                    Click or tap the heatmap to move the probe.
+                </p>
+            </div>
+            <span class="badge">LIVE MODEL</span>
+        </div>
+
+        <div class="canvas-wrap">
+            <canvas id="heatmap"
+                aria-label="Interactive temperature distribution heatmap">
+            </canvas>
+        </div>
+
+        <div class="legend">
+            <div class="legend-bar"></div>
+            <div class="legend-labels">
+                <span>20°C</span>
+                <span>50°C</span>
+                <span>80°C</span>
+                <span>110°C</span>
+                <span>140°C+</span>
+            </div>
+        </div>
+
+        <p class="note">
+            The heatmap represents a mathematical temperature field
+            over a 10 m × 10 m virtual surface. Colours use a fixed
+            temperature scale, with values above 140°C saturated.
+        </p>
+    </section>
+
+    <aside class="panel">
+        <h2>CONTROL CENTRE</h2>
+        <p class="panel-sub">Adjust the mathematical model.</p>
+
+        <div class="control">
+            <label for="mode">Thermal model</label>
+            <select id="mode">
+                <option value="single">Single Gaussian hotspot</option>
+                <option value="dual">Dual Gaussian hotspots</option>
+                <option value="surface">Quadratic surface</option>
+            </select>
+        </div>
+
+        <div class="control">
+            <label for="amp">
+                Heat intensity
+                <output id="ampOut"></output>
+            </label>
+            <input id="amp" type="range"
+                min="10" max="150" value="100" step="1">
+        </div>
+
+        <div class="control">
+            <label for="width">
+                Heat spread σ
+                <output id="widthOut"></output>
+            </label>
+            <input id="width" type="range"
+                min="0.5" max="4" value="1.7" step="0.1">
+        </div>
+
+        <div class="control">
+            <label for="cx">
+                Source X
+                <output id="cxOut"></output>
+            </label>
+            <input id="cx" type="range"
+                min="-4" max="4" value="0" step="0.1">
+        </div>
+
+        <div class="control">
+            <label for="cy">
+                Source Y
+                <output id="cyOut"></output>
+            </label>
+            <input id="cy" type="range"
+                min="-4" max="4" value="0" step="0.1">
+        </div>
+
+        <div class="control">
+            <label for="angle">
+                Direction angle
+                <output id="angleOut"></output>
+            </label>
+            <input id="angle" type="range"
+                min="0" max="360" value="45" step="1">
+        </div>
+
+        <label class="check">
+            <input type="checkbox" id="vectors" checked>
+            Show gradient vectors
+        </label>
+
+        <label class="check">
+            <input type="checkbox" id="contours">
+            Show contour lines
+        </label>
+
+        <label class="check">
+            <input type="checkbox" id="hotspot" checked>
+            Mark maximum temperature
+        </label>
+
+        <div class="buttons">
+            <button class="primary" id="reset">Reset</button>
+            <button id="findHot">Find hotspot</button>
+        </div>
+    </aside>
+
+</div>
+
+<section class="two-col section">
+
+    <div class="panel">
+        <h2>MATHEMATICAL ENGINE</h2>
+        <p class="panel-sub">Analytical equations for the selected model.</p>
+
+        <div class="formula" id="modelFormula"></div>
+        <div class="formula" id="dxFormula"></div>
+        <div class="formula" id="dyFormula"></div>
+
+        <p class="note">
+            T is temperature, A is heat intensity, σ is heat spread,
+            and (a, b) is the source position. Ambient temperature
+            is fixed at 20°C.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>PROBE ANALYSIS</h2>
+        <p class="panel-sub">Calculated at the selected point.</p>
+
+        <div class="readout">
+            <span>Probe X</span><b id="px">0</b>
+        </div>
+
+        <div class="readout">
+            <span>Probe Y</span><b id="py">0</b>
+        </div>
+
+        <div class="readout">
+            <span>∂T / ∂x</span><b id="dx">0</b>
+        </div>
+
+        <div class="readout">
+            <span>∂T / ∂y</span><b id="dy">0</b>
+        </div>
+
+        <div class="readout">
+            <span>Gradient direction</span><b id="gradAngle">—</b>
+        </div>
+
+        <div class="readout">
+            <span>Directional derivative</span><b id="dirValue">—</b>
+        </div>
+
+        <div class="readout">
+            <span>Maximum location</span><b id="maxLocation">—</b>
+        </div>
+    </div>
+
+</section>
+
+<section class="panel section">
+    <h2>UNIT 03 · CALCULUS THEORY</h2>
+
+    <div class="two-col section">
+        <div>
+            <h3>01 · Partial differentiation</h3>
+            <p class="note">
+                A partial derivative measures how temperature changes
+                along one coordinate while the other coordinate remains
+                fixed.
+            </p>
+            <div class="formula">
+                Tₓ = ∂T/∂x<br>
+                Tᵧ = ∂T/∂y
+            </div>
+        </div>
+
+        <div>
+            <h3>02 · Gradient vector</h3>
+            <p class="note">
+                The gradient points in the direction of the greatest
+                local increase in temperature.
+            </p>
+            <div class="formula">
+                ∇T = (Tₓ, Tᵧ)<br>
+                |∇T| = √(Tₓ² + Tᵧ²)
+            </div>
+        </div>
+
+        <div>
+            <h3>03 · Directional derivative</h3>
+            <p class="note">
+                This measures the rate of temperature change along
+                a chosen unit direction.
+            </p>
+            <div class="formula">
+                u = (cos θ, sin θ)<br>
+                DᵤT = ∇T · u
+            </div>
+        </div>
+
+        <div>
+            <h3>04 · Maxima and minima</h3>
+            <p class="note">
+                Stationary points satisfy both partial derivative
+                equations. Boundary points must also be considered
+                when finding extrema on a bounded surface.
+            </p>
+            <div class="formula">
+                Tₓ = 0, Tᵧ = 0<br>
+                D = TₓₓTᵧᵧ − Tₓᵧ²
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <strong>THERMOCORE X</strong><br>
+    Developed by OCTANE DEMONS<br>
+    U23MA102 · Calculus for Engineers<br>
+    B.Tech Information Technology<br>
+    Nehru Institute of Technology<br>
+    © 2026 · Educational Simulation
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const canvas = $("heatmap");
+const ctx = canvas.getContext("2d");
+
+const field = document.createElement("canvas");
+const fctx = field.getContext("2d");
+
+const N = 220;
+field.width = N;
+field.height = N;
+
+let probe = {x:1.2,y:1.0};
+let peak = {x:0,y:0,t:120};
+let settings = {};
+let W = 0;
+let H = 0;
+let plot = {};
+let pending = false;
+
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const rad = a => a*Math.PI/180;
+const fmt = v => Math.abs(v)<0.005 ? "0.00" : v.toFixed(2);
+
+function readSettings(){
+    settings = {
+        mode:$("mode").value,
+        A:Number($("amp").value),
+        s:Number($("width").value),
+        a:Number($("cx").value),
+        b:Number($("cy").value),
+        angle:Number($("angle").value),
+        vectors:$("vectors").checked,
+        contours:$("contours").checked,
+        hotspot:$("hotspot").checked
+    };
+
+    $("ampOut").textContent = settings.A+"°C";
+    $("widthOut").textContent = settings.s.toFixed(1)+" m";
+    $("cxOut").textContent = settings.a.toFixed(1)+" m";
+    $("cyOut").textContent = settings.b.toFixed(1)+" m";
+    $("angleOut").textContent = settings.angle+"°";
+
+    $("width").disabled = settings.mode==="surface";
+    $("width").parentElement.style.opacity =
+        settings.mode==="surface" ? ".4" : "1";
+}
+
+/*
+    Gaussian:
+    T = 20 + A exp(-r² / 2σ²)
+
+    Dual:
+    Add a second Gaussian source at (-2,-2),
+    with amplitude 0.65A and spread 0.8σ.
+
+    Quadratic:
+    T = 20 + A[1 - ((x-a)²+(y-b)²)/72]
+*/
+
+function evaluate(x,y){
+    const {mode,A,s,a,b} = settings;
+    const X=x-a;
+    const Y=y-b;
+
+    if(mode==="surface"){
+        return {
+            t:20+A*(1-(X*X+Y*Y)/72),
+            dx:-A*X/36,
+            dy:-A*Y/36
+        };
+    }
+
+    const s2=s*s;
+    const g=A*Math.exp(-(X*X+Y*Y)/(2*s2));
+
+    let t=20+g;
+    let dx=-g*X/s2;
+    let dy=-g*Y/s2;
+
+    if(mode==="dual"){
+        const X2=x+2;
+        const Y2=y+2;
+        const s22=0.64*s2;
+
+        const g2=0.65*A*
+            Math.exp(-(X2*X2+Y2*Y2)/(2*s22));
+
+        t+=g2;
+        dx-=g2*X2/s22;
+        dy-=g2*Y2/s22;
+    }
+
+    return {t,dx,dy};
+}
+
+const palette=[
+    [0,7,12,53],
+    [.17,18,58,158],
+    [.33,0,180,232],
+    [.50,243,230,58],
+    [.67,255,120,0],
+    [.83,214,0,0],
+    [1,255,244,220]
+];
+
+function thermalColor(t){
+    const q=clamp((t-20)/120,0,1);
+
+    for(let i=1;i<palette.length;i++){
+        if(q<=palette[i][0]){
+            const p=palette[i-1];
+            const n=palette[i];
+            const k=(q-p[0])/(n[0]-p[0]);
+
+            return [
+                Math.round(p[1]+k*(n[1]-p[1])),
+                Math.round(p[2]+k*(n[2]-p[2])),
+                Math.round(p[3]+k*(n[3]-p[3]))
+            ];
+        }
+    }
+
+    return [255,244,220];
+}
+
+function buildField(){
+    const img=fctx.createImageData(N,N);
+    let best={x:0,y:0,t:-Infinity};
+
+    for(let j=0;j<N;j++){
+        for(let i=0;i<N;i++){
+            const x=-5+10*(i+.5)/N;
+            const y=5-10*(j+.5)/N;
+            const v=evaluate(x,y);
+            const c=thermalColor(v.t);
+            const p=(j*N+i)*4;
+
+            img.data[p]=c[0];
+            img.data[p+1]=c[1];
+            img.data[p+2]=c[2];
+            img.data[p+3]=255;
+
+            if(v.t>best.t) best={x,y,t:v.t};
+        }
+    }
+
+    fctx.putImageData(img,0,0);
+
+    // Refine the sampled maximum using local search.
+    let step=10/N;
+
+    for(let k=0;k<14;k++){
+        let candidate=best;
+
+        for(let i=-1;i<=1;i++){
+            for(let j=-1;j<=1;j++){
+                const x=clamp(best.x+i*step,-5,5);
+                const y=clamp(best.y+j*step,-5,5);
+                const t=evaluate(x,y).t;
+
+                if(t>candidate.t) candidate={x,y,t};
+            }
+        }
+
+        best=candidate;
+        step*=0.5;
+    }
+
+    peak=best;
+}
+
+function resize(){
+    const rect=canvas.getBoundingClientRect();
+    W=Math.max(260,rect.width);
+    H=Math.max(280,Math.min(570,W*0.85));
+
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+
+    canvas.width=Math.round(W*dpr);
+    canvas.height=Math.round(H*dpr);
+    canvas.style.height=H+"px";
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    plot={
+        x:38,
+        y:20,
+        w:W-56,
+        h:H-53
+    };
+
+    draw();
+}
+
+function screen(x,y){
+    return {
+        x:plot.x+(x+5)*plot.w/10,
+        y:plot.y+(5-y)*plot.h/10
+    };
+}
+
+function arrow(x,y,dx,dy,color,length){
+    const mag=Math.hypot(dx,dy);
+    if(mag<1e-9) return;
+
+    const ux=dx/mag;
+    const uy=-dy/mag;
+    const ex=x+ux*length;
+    const ey=y+uy*length;
+
+    ctx.strokeStyle=color;
+    ctx.fillStyle=color;
+    ctx.lineWidth=1.5;
+
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.lineTo(ex,ey);
+    ctx.stroke();
+
+    const a=Math.atan2(uy,ux);
+    const h=5;
+
+    ctx.beginPath();
+    ctx.moveTo(ex,ey);
+    ctx.lineTo(ex-h*Math.cos(a-.5),ey-h*Math.sin(a-.5));
+    ctx.lineTo(ex-h*Math.cos(a+.5),ey-h*Math.sin(a+.5));
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawContours(){
+    const cells=70;
+    const values=[];
+
+    for(let j=0;j<=cells;j++){
+        values[j]=[];
+
+        for(let i=0;i<=cells;i++){
+            values[j][i]=evaluate(
+                -5+10*i/cells,
+                5-10*j/cells
+            ).t;
+        }
+    }
+
+    ctx.strokeStyle="rgba(255,255,255,.58)";
+    ctx.lineWidth=1;
+
+    for(let level=30;level<=150;level+=15){
+        ctx.beginPath();
+
+        for(let j=0;j<cells;j++){
+            for(let i=0;i<cells;i++){
+                const corners=[
+                    [i,j,values[j][i]],
+                    [i+1,j,values[j][i+1]],
+                    [i+1,j+1,values[j+1][i+1]],
+                    [i,j+1,values[j+1][i]]
+                ];
+
+                const points=[];
+
+                for(let k=0;k<4;k++){
+                    const a=corners[k];
+                    const b=corners[(k+1)%4];
+
+                    if((a[2]<level)!==(b[2]<level)){
+                        const t=(level-a[2])/(b[2]-a[2]);
+
+                        points.push({
+                            x:plot.x+(a[0]+t*(b[0]-a[0]))*
+                                plot.w/cells,
+                            y:plot.y+(a[1]+t*(b[1]-a[1]))*
+                                plot.h/cells
+                        });
+                    }
+                }
+
+                for(let k=0;k+1<points.length;k+=2){
+                    ctx.moveTo(points[k].x,points[k].y);
+                    ctx.lineTo(points[k+1].x,points[k+1].y);
+                }
+            }
+        }
+
+        ctx.stroke();
+    }
+}
+
+function marker(x,y,color,label){
+    const p=screen(x,y);
+
+    ctx.strokeStyle=color;
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,7,0,Math.PI*2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(p.x-12,p.y);
+    ctx.lineTo(p.x+12,p.y);
+    ctx.moveTo(p.x,p.y-12);
+    ctx.lineTo(p.x,p.y+12);
+    ctx.stroke();
+
+    ctx.font="bold 11px Arial";
+    const tw=ctx.measureText(label).width+12;
+    const tx=clamp(p.x+10,plot.x,plot.x+plot.w-tw);
+    const ty=clamp(p.y-27,plot.y,plot.y+plot.h-20);
+
+    ctx.fillStyle="rgba(0,0,0,.8)";
+    ctx.fillRect(tx,ty,tw,19);
+    ctx.fillStyle=color;
+    ctx.fillText(label,tx+6,ty+13);
+}
+
+function draw(){
+    if(!W||!H) return;
+
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle="#08090d";
+    ctx.fillRect(0,0,W,H);
+
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(field,plot.x,plot.y,plot.w,plot.h);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(plot.x,plot.y,plot.w,plot.h);
+    ctx.clip();
+
+    ctx.strokeStyle="rgba(255,255,255,.18)";
+    ctx.lineWidth=1;
+
+    for(let i=0;i<=10;i++){
+        const x=plot.x+i*plot.w/10;
+        const y=plot.y+i*plot.h/10;
+
+        ctx.beginPath();
+        ctx.moveTo(x,plot.y);
+        ctx.lineTo(x,plot.y+plot.h);
+        ctx.moveTo(plot.x,y);
+        ctx.lineTo(plot.x+plot.w,y);
+        ctx.stroke();
+    }
+
+    if(settings.contours) drawContours();
+
+    if(settings.vectors){
+        for(let x=-4.5;x<=4.5;x+=1){
+            for(let y=-4.5;y<=4.5;y+=1){
+                const v=evaluate(x,y);
+                const p=screen(x,y);
+                const m=Math.hypot(v.dx,v.dy);
+
+                if(m>0.05){
+                    const len=5+12*m/(m+20);
+                    arrow(p.x,p.y,v.dx,v.dy,
+                        "rgba(255,255,255,.85)",len);
+                }
+            }
+        }
+    }
+
+    ctx.restore();
+
+    ctx.strokeStyle="#b28b66";
+    ctx.strokeRect(plot.x,plot.y,plot.w,plot.h);
+
+    ctx.font="11px Arial";
+    ctx.fillStyle="#b9b9c4";
+    ctx.textAlign="center";
+
+    for(let i=-5;i<=5;i++){
+        const p=screen(i,i);
+        if(W>450||i%2===0){
+            ctx.fillText(i,p.x,plot.y+plot.h+16);
+            ctx.fillText(i,plot.x-16,p.y+4);
+        }
+    }
+
+    ctx.fillText("X (m)",plot.x+plot.w/2,H-4);
+
+    ctx.save();
+    ctx.translate(9,plot.y+plot.h/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillText("Y (m)",0,0);
+    ctx.restore();
+
+    if(settings.hotspot){
+        marker(peak.x,peak.y,"#ffea6a","MAX");
+    }
+
+    marker(probe.x,probe.y,"#ffffff","PROBE");
+
+    const p=screen(probe.x,probe.y);
+    const a=rad(settings.angle);
+
+    arrow(p.x,p.y,Math.cos(a),Math.sin(a),"#00ffff",30);
+}
+
+function updateReadouts(){
+    const v=evaluate(probe.x,probe.y);
+    const mag=Math.hypot(v.dx,v.dy);
+    const theta=rad(settings.angle);
+    const d=v.dx*Math.cos(theta)+v.dy*Math.sin(theta);
+
+    $("peak").textContent=fmt(peak.t)+"°C";
+    $("local").textContent=fmt(v.t)+"°C";
+    $("gradMag").textContent=fmt(mag);
+    $("directionRate").textContent=fmt(d);
+
+    $("px").textContent=fmt(probe.x)+" m";
+    $("py").textContent=fmt(probe.y)+" m";
+    $("dx").textContent=fmt(v.dx)+" °C/m";
+    $("dy").textContent=fmt(v.dy)+" °C/m";
+
+    $("gradAngle").textContent=mag<1e-7
+        ? "Undefined"
+        : ((Math.atan2(v.dy,v.dx)*180/Math.PI+360)%360)
+            .toFixed(2)+"°";
+
+    $("dirValue").textContent=fmt(d)+" °C/m";
+
+    $("maxLocation").textContent=
+        "("+fmt(peak.x)+", "+fmt(peak.y)+")";
+}
+
+function updateFormulas(){
+    if(settings.mode==="surface"){
+        $("modelFormula").textContent=
+            "T = 20 + A[1 − ((x−a)²+(y−b)²)/72]";
+
+        $("dxFormula").textContent=
+            "∂T/∂x = −A(x−a)/36";
+
+        $("dyFormula").textContent=
+            "∂T/∂y = −A(y−b)/36";
+
+    }else if(settings.mode==="dual"){
+        $("modelFormula").textContent=
+            "T = 20 + G₁ + G₂\n"+
+            "G₁ = A exp(−r₁²/2σ²)\n"+
+            "G₂ = 0.65A exp(−r₂²/1.28σ²)\n"+
+            "r₁² = (x−a)²+(y−b)²\n"+
+            "r₂² = (x+2)²+(y+2)²";
+
+        $("dxFormula").textContent=
+            "∂T/∂x = −G₁(x−a)/σ² − G₂(x+2)/(0.64σ²)";
+
+        $("dyFormula").textContent=
+            "∂T/∂y = −G₁(y−b)/σ² − G₂(y+2)/(0.64σ²)";
+
+    }else{
+        $("modelFormula").textContent=
+            "T = 20 + A exp(−[(x−a)²+(y−b)²]/2σ²)";
+
+        $("dxFormula").textContent=
+            "∂T/∂x = −(T−20)(x−a)/σ²";
+
+        $("dyFormula").textContent=
+            "∂T/∂y = −(T−20)(y−b)/σ²";
+    }
+
+    document.querySelectorAll(".formula").forEach(el=>{
+        el.style.whiteSpace="pre-line";
+    });
+}
+
+function refresh(){
+    readSettings();
+    buildField();
+    updateFormulas();
+    updateReadouts();
+    draw();
+}
+
+function schedule(){
+    if(pending) return;
+    pending=true;
+
+    requestAnimationFrame(()=>{
+        pending=false;
+        refresh();
+    });
+}
+
+["mode","amp","width","cx","cy"].forEach(id=>{
+    $(id).addEventListener("input",schedule);
+});
+
+["angle","vectors","contours","hotspot"].forEach(id=>{
+    $(id).addEventListener("input",()=>{
+        readSettings();
+        updateReadouts();
+        draw();
+    });
+});
+
+canvas.addEventListener("pointerdown",e=>{
+    const rect=canvas.getBoundingClientRect();
+    const x=e.clientX-rect.left;
+    const y=e.clientY-rect.top;
+
+    if(x<plot.x||x>plot.x+plot.w||
+       y<plot.y||y>plot.y+plot.h) return;
+
+    probe={
+        x:clamp((x-plot.x)/plot.w*10-5,-5,5),
+        y:clamp(5-(y-plot.y)/plot.h*10,-5,5)
+    };
+
+    updateReadouts();
+    draw();
+});
+
+$("findHot").addEventListener("click",()=>{
+    probe={x:peak.x,y:peak.y};
+    $("hotspot").checked=true;
+    readSettings();
+    updateReadouts();
+    draw();
+});
+
+$("reset").addEventListener("click",()=>{
+    $("mode").value="single";
+    $("amp").value=100;
+    $("width").value=1.7;
+    $("cx").value=0;
+    $("cy").value=0;
+    $("angle").value=45;
+    $("vectors").checked=true;
+    $("contours").checked=false;
+    $("hotspot").checked=true;
+
+    probe={x:1.2,y:1.0};
+    refresh();
+});
+
+if("ResizeObserver" in window){
+    new ResizeObserver(resize)
+        .observe(canvas.parentElement);
+}else{
+    window.addEventListener("resize",resize);
+}
+
+refresh();
+resize();
+</script>
+
+</body>
+</html>
